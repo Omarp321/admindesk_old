@@ -1,0 +1,94 @@
+﻿@model IEnumerable<Nøsted_Serviceordre_Behandling.Models.Serviceordre>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<!-- Styling for the page -->
+<style>
+    html, body {
+        background-color: #d9e5eb;
+        margin: 0;
+        padding: 0;
+        font-family: sans-serif;
+        color: #313638;
+    }
+
+    h1 {
+        text-align: center;
+        margin-top: 80px;
+    }
+
+    p {
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    /* Styling for the table */
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 100px;
+    }
+
+    th, td {
+        border: 1px solid #000; 
+        padding: 8px; 
+        text-align: left; 
+    }
+
+    th {
+        background-color: #f2f2f2; 
+    }
+
+    /* Alternating row colors for better readability */
+    tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+
+    tr:nth-child(odd) {
+        background-color: #f2f2f2;
+    }
+</style>
+
+<!-- Heading for the page -->
+<h1>Oversikt over serviceordre</h1>
+
+<!-- Link to create a new service order -->
+<p>
+    <a asp-action="Create">Legg inn ny serviceordre</a>
+</p>
+
+<!-- Table to display the list of service orders -->
+<table class="table">
+    <thead>
+        <tr>
+            <!-- Displaying column headers -->
+            <th>
+                @Html.DisplayNameFor(model => model.Navn)
+            </th>
+            <!-- Repeat the above structure for other properties of the service order -->
+
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Loop through each service order in the model -->
+        @foreach (var item in Model) {
+            <tr>
+                <!-- Displaying values for each property of the service order -->
+                <td>
+                    @Html.DisplayFor(modelItem => item.Navn)
+                </td>
+                <!-- Repeat the above structure for other properties of the service order -->
+
+                <!-- Links to perform actions on each service order -->
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.id">Rediger</a> |
+                    <a asp-action="Details" asp-route-id="@item.id">Detaljer</a> |
+                    <a asp-action="Delete" asp-route-id="@item.id">Slette</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
